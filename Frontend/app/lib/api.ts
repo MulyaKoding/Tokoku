@@ -1,4 +1,5 @@
 import type { Product, User, AuthResponse } from "./types"
+import { articles as fallbackArticles, type Article } from "./articles"
 import { API_ENDPOINTS, CURRENCY_CONFIG } from "./constants"
 
 const rawUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"
@@ -811,6 +812,66 @@ export async function getMeApi(token: string): Promise<User | null> {
   } catch (err) {
     console.error("Error getMe API:", err)
     return null
+  }
+}
+
+export async function getArticlesApi(category?: string): Promise<Article[]> {
+  try {
+    const query = category
+      ? `?category=${encodeURIComponent(category)}`
+      : ""
+    const res = await fetch(
+      `${API_BASE_URL}${API_ENDPOINTS.ARTICLES}${query}`,
+      {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+        cache: "no-store"
+      }
+    )
+
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`)
+    }
+
+    const result: ApiResponse<Article[]> = await res.json()
+    if (result.success && Array.isArray(result.data)) {
+      return result.data
+    }
+    return fallbackArticles
+  } catch (err) {
+    console.warn("Gagal mengambil artikel dari backend, memakai data fallback:", err)
+    return fallbackArticles
+  }
+}
+
+export async function getArticleBySlugApi(
+  slug: string
+): Promise<Article | null> {
+  try {
+    const res = await fetch(
+      `${API_BASE_URL}${API_ENDPOINTS.ARTICLE_BY_SLUG(encodeURIComponent(slug))}`,
+      {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+        cache: "no-store"
+      }
+    )
+
+    if (res.status === 404) {
+      return null
+    }
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`)
+    }
+
+    const result: ApiResponse<Article> = await res.json()
+    if (result.success && result.data) {
+      return result.data
+    }
+    return fallbackArticles.find((a) => a.slug === slug) ?? null
+  } catch (err) {
+    console.warn("Gagal mengambil detail artikel dari backend, memakai data fallback:", err)
+    return fallbackArticles.find((a) => a.slug === slug) ?? null
   }
 }
 

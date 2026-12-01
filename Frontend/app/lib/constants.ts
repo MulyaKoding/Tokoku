@@ -25,6 +25,8 @@ export const STORAGE_KEYS = {
 export const API_ENDPOINTS = {
   PRODUCTS: "/products",
   PRODUCT_BY_ID: (id: string | number) => `/products/${id}`,
+  ARTICLES: "/articles",
+  ARTICLE_BY_SLUG: (slug: string) => `/articles/${slug}`,
   AUTH_LOGIN: "/auth/login",
   AUTH_REGISTER: "/auth/register",
   AUTH_REQUEST_REGISTER: "/auth/request-register",

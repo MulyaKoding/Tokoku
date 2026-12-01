@@ -21,6 +21,9 @@ type Config struct {
 	DBPassword string
 	DBName     string
 	DBSSL      bool
+	StrapiURL       string
+	StrapiPublicURL string
+	StrapiAPIToken  string
 }
 
 // Load membaca file .env (jika ada) lalu mengembalikan struct Config.
@@ -45,6 +48,9 @@ func Load() *Config {
 		DBPassword: getEnv("DB_PASSWORD", ""),
 		DBName:     getEnv("DB_NAME", ""),
 		DBSSL:      getEnv("DB_SSL", "false") == "true",
+		StrapiURL:       getEnv("STRAPI_URL", "http://localhost:1337"),
+		StrapiPublicURL: getEnv("STRAPI_PUBLIC_URL", getEnv("STRAPI_URL", "http://localhost:1337")),
+		StrapiAPIToken:  getEnv("STRAPI_API_TOKEN", ""),
 	}
 
 	// Validasi konfigurasi database

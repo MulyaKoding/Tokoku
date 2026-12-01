@@ -32,6 +32,9 @@ func main() {
 	productRepo := repository.NewMySQLProductRepository(sqlDB)
 	productHandler := handler.NewProductHandler(productRepo)
 
+	articleRepo := repository.NewStrapiArticleRepository(cfg.StrapiURL, cfg.StrapiPublicURL, cfg.StrapiAPIToken)
+	articleHandler := handler.NewArticleHandler(articleRepo)
+
 	userRepo := repository.NewMySQLUserRepository(sqlDB)
 	verificationRepo := repository.NewMySQLVerificationRepository(sqlDB)
 	emailService := service.NewEmailService()
@@ -65,6 +68,7 @@ func main() {
 	// Register API v1 routes (REST)
 	api := router.Group(constants.ApiV1Group)
 	productHandler.RegisterRoutes(api)
+	articleHandler.RegisterRoutes(api)
 	authHandler.RegisterRoutes(api)
 
 	// Register GraphQL routes (/graphql POST & GET playground)
