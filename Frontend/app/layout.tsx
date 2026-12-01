@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { spaceGrotesk, inter } from "./theme"
+import { spaceGrotesk, inter } from "./fonts"
 import ThemeRegistry from "./ThemeRegistry"
 import { CartProvider } from "./context/CartContext"
 import { AuthProvider } from "./context/AuthContext"
