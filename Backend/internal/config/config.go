@@ -37,7 +37,7 @@ func Load() *Config {
 	cfg := &Config{
 		AppName:     getEnv("APP_NAME", "API Tokoku"),
 		AppEnv:      getEnv("APP_ENV", "production"),
-		AppPort:     getEnv("APP_PORT", "8080"),
+		AppPort:     getEnv("PORT", getEnv("APP_PORT", "8080")),
 		AppVersion:  getEnv("APP_VERSION", "1.0.0"),
 		MongoURI:    getEnv("MONGO_URI", ""),
 		MongoDBName: getEnv("MONGO_DB_NAME", ""),
